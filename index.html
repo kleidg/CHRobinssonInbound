@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C.H. Robinson Carrier Tracking Assist</title>
+  <style>
+    :root {
+      --bg: #f3f6f9;
+      --card: #ffffff;
+      --text: #102132;
+      --muted: #5e7183;
+      --border: #d9e2ea;
+      --navy: #0d2238;
+      --navy-2: #163a5d;
+      --blue: #1ea7ff;
+      --blue-soft: #e9f6ff;
+      --green: #16794d;
+      --green-soft: #eaf8f0;
+      --shadow: 0 10px 30px rgba(13, 34, 56, 0.08);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy), var(--navy-2));
+      color: white;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 28px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      max-width: 760px;
+    }
+
+    .logo-box {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 12px;
+      color: #92d7ff;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .hero-copy {
+      color: #dbe8f3;
+      max-width: 700px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(180px, 1fr));
+      gap: 12px;
+      min-width: 320px;
+    }
+
+    .hero-pill {
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .hero-pill .label,
+    .metric .label,
+    .detail .label {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .hero-pill .label { color: #a8defd; }
+    .hero-pill .value {
+      margin-top: 10px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .hero-pill .sub {
+      margin-top: 4px;
+      font-size: 14px;
+      color: #d8e5ef;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      padding: 0 28px 28px;
+    }
+
+    .metric {
+      background: #f8fbfd;
+      color: var(--text);
+      border-radius: 18px;
+      border: 1px solid #dce5ed;
+      padding: 16px;
+    }
+
+    .metric .label,
+    .detail .label { color: var(--muted); }
+
+    .metric .value {
+      margin-top: 10px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+    }
+
+    .stack {
+      display: grid;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 24px;
+    }
+
+    .card-header { margin-bottom: 18px; }
+
+    .card-header .eyebrow { color: #1171b7; }
+
+    .card-header h2 {
+      font-size: 24px;
+      margin-top: 6px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px 24px;
+    }
+
+    .detail .value {
+      margin-top: 6px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .note {
+      margin-top: 20px;
+      background: var(--blue-soft);
+      border: 1px solid #c6e8ff;
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .note-title {
+      color: #12517d;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    thead {
+      background: #f7f9fb;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .status {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid #ccefdc;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .auth-box {
+      background: var(--green-soft);
+      border: 1px solid #ccefdc;
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .check {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--green);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+
+    .timeline-item,
+    .action {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      background: #fbfcfd;
+    }
+
+    .timeline-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .timeline-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #d7e8f8;
+      color: #0f5f9a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .timeline-time {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .actions {
+      display: grid;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 1100px) {
+      .metrics-row { grid-template-columns: repeat(2, 1fr); }
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .container { padding: 14px; }
+      .hero-top, .metrics-row, .card { padding-left: 18px; padding-right: 18px; }
+      .metrics-row { grid-template-columns: 1fr; }
+      .hero-metrics { grid-template-columns: 1fr; width: 100%; }
+      .detail-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 26px; }
+      table, thead, tbody, th, td, tr { display: block; }
+      thead { display: none; }
+      .table-wrap { border: none; }
+      tbody { display: grid; gap: 12px; }
+      tr {
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        overflow: hidden;
+        background: white;
+      }
+      td {
+        border-bottom: 1px solid var(--border);
+      }
+      td:last-child { border-bottom: none; }
+      td::before {
+        content: attr(data-label);
+        display: block;
+        color: var(--muted);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <div class="logo-box" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+              <path d="M32 6 51 16.5v21L32 58 13 37.5v-21L32 6Z" stroke="#2FB7FF" stroke-width="3.5" />
+              <path d="M32 18v28M18 32h28M22 22l20 20M42 22 22 42" stroke="#2FB7FF" stroke-width="3.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <div class="eyebrow">C.H. Robinson</div>
+            <h1>Carrier tracking assist workspace</h1>
+            <p class="hero-copy">
+              Agent-ready page for inbound truckload tracking calls with authenticated carrier identity,
+              current load visibility, recent load history, and company profile details.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="hero-pill">
+            <div class="label">Caller</div>
+            <div class="value">Liam Omalley</div>
+            <div class="sub">Carrier / authenticated</div>
+          </div>
+          <div class="hero-pill">
+            <div class="label">Open load</div>
+            <div class="value">TL-847291</div>
+            <div class="sub">In Transit</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="metrics-row">
+        <div class="metric">
+          <div class="label">ETA</div>
+          <div class="value">Today, 4:10 PM CT</div>
+        </div>
+        <div class="metric">
+          <div class="label">Last GPS ping</div>
+          <div class="value">10 minutes ago near Columbia, MO</div>
+        </div>
+        <div class="metric">
+          <div class="label">Route</div>
+          <div class="value">Joliet, IL → Kansas City, MO</div>
+        </div>
+        <div class="metric">
+          <div class="label">Appointment</div>
+          <div class="value">Today, 5:00 PM</div>
+        </div>
+        <div class="metric">
+          <div class="label">Payment profile</div>
+          <div class="value">Quick Pay Enrolled</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <div class="stack">
+        <section class="card">
+          <div class="card-header">
+            <div class="eyebrow">Load visibility</div>
+            <h2>Current tracking request</h2>
+          </div>
+
+          <div class="detail-grid">
+            <div class="detail"><div class="label">Load ID</div><div class="value">TL-847291</div></div>
+            <div class="detail"><div class="label">Status</div><div class="value" style="color:#16794d;">In Transit</div></div>
+            <div class="detail"><div class="label">Pickup</div><div class="value">Today, 6:30 AM</div></div>
+            <div class="detail"><div class="label">Delivery appointment</div><div class="value">Today, 5:00 PM</div></div>
+            <div class="detail"><div class="label">Origin</div><div class="value">Joliet, IL</div></div>
+            <div class="detail"><div class="label">Destination</div><div class="value">Kansas City, MO</div></div>
+            <div class="detail"><div class="label">Trailer</div><div class="value">TR-90871</div></div>
+            <div class="detail"><div class="label">Temperature</div><div class="value">N/A</div></div>
+          </div>
+
+          <div class="note">
+            <div class="note-title">Agent note</div>
+            <div>Caller is requesting a live arrival update for consignee check-in.</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div class="eyebrow">Carrier history</div>
+            <h2>Recent loads transported</h2>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Load</th>
+                  <th>Route</th>
+                  <th>Commodity</th>
+                  <th>Delivered</th>
+                  <th>Result</th>
+                  <th>Revenue</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Load"><strong>TL-846774</strong></td>
+                  <td data-label="Route">Minneapolis, MN → Des Moines, IA</td>
+                  <td data-label="Commodity">Packaged food</td>
+                  <td data-label="Delivered">Sep 14, 2026</td>
+                  <td data-label="Result"><span class="status">Delivered on time</span></td>
+                  <td data-label="Revenue"><strong>$2,180</strong></td>
+                </tr>
+                <tr>
+                  <td data-label="Load"><strong>TL-845992</strong></td>
+                  <td data-label="Route">St. Louis, MO → Louisville, KY</td>
+                  <td data-label="Commodity">Retail fixtures</td>
+                  <td data-label="Delivered">Sep 10, 2026</td>
+                  <td data-label="Result"><span class="status">Delivered</span></td>
+                  <td data-label="Revenue"><strong>$1,760</strong></td>
+                </tr>
+                <tr>
+                  <td data-label="Load"><strong>TL-844381</strong></td>
+                  <td data-label="Route">Green Bay, WI → Indianapolis, IN</td>
+                  <td data-label="Commodity">Paper products</td>
+                  <td data-label="Delivered">Sep 6, 2026</td>
+                  <td data-label="Result"><span class="status">Delivered early</span></td>
+                  <td data-label="Revenue"><strong>$2,025</strong></td>
+                </tr>
+                <tr>
+                  <td data-label="Load"><strong>TL-842905</strong></td>
+                  <td data-label="Route">Cedar Rapids, IA → Memphis, TN</td>
+                  <td data-label="Commodity">Consumer goods</td>
+                  <td data-label="Delivered">Aug 31, 2026</td>
+                  <td data-label="Result"><span class="status">Delivered</span></td>
+                  <td data-label="Revenue"><strong>$2,460</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="card">
+          <div class="card-header">
+            <div class="eyebrow">Verified identity</div>
+            <h2>Authentication status</h2>
+          </div>
+
+          <div class="auth-box">
+            <div class="check">✓</div>
+            <div>
+              <div style="font-weight:700; color:#145535;">Already authenticated</div>
+              <div style="font-size:14px; color:#245d42; margin-top:4px;">Verified carrier profile + callback PIN confirmed</div>
+            </div>
+          </div>
+
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-row">
+                <div class="timeline-dot">✓</div>
+                <div>
+                  <div style="font-weight:700;">Carrier authenticated</div>
+                  <div class="timeline-time">Now</div>
+                </div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-row">
+                <div class="timeline-dot">✓</div>
+                <div>
+                  <div style="font-weight:700;">Latest location verified</div>
+                  <div class="timeline-time">10 min ago</div>
+                </div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-row">
+                <div class="timeline-dot">•</div>
+                <div>
+                  <div style="font-weight:700;">Notify consignee of ETA</div>
+                  <div class="timeline-time">Pending</div>
+                </div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-row">
+                <div class="timeline-dot">•</div>
+                <div>
+                  <div style="font-weight:700;">Send SMS follow-up to carrier</div>
+                  <div class="timeline-time">Optional</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div class="eyebrow">Profile</div>
+            <h2>Carrier company information</h2>
+          </div>
+
+          <div class="stack" style="gap:16px;">
+            <div class="detail"><div class="label">Company</div><div class="value">Omalley Freight LLC</div></div>
+            <div class="detail"><div class="label">DOT / MC</div><div class="value">USDOT 2719483 • MC-482913</div></div>
+            <div class="detail"><div class="label">Phone</div><div class="value">(773) 555-0184</div></div>
+            <div class="detail"><div class="label">Email</div><div class="value">dispatch@omalleyfreight.com</div></div>
+            <div class="detail"><div class="label">Lane preference</div><div class="value">Midwest Regional / Dry Van</div></div>
+            <div class="detail"><div class="label">Equipment</div><div class="value">53' Dry Van, Reefer, Drop Trailer Eligible</div></div>
+            <div class="detail"><div class="label">Insurance</div><div class="value">Active through 12/31/2026</div></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div class="eyebrow">Agent assist</div>
+            <h2>Recommended next actions</h2>
+          </div>
+
+          <div class="actions">
+            <div class="action">Pledge ETA to carrier using the latest ping and destination appointment.</div>
+            <div class="action">Offer SMS or email update after consignee check-in is confirmed.</div>
+            <div class="action">Review prior on-time history to reassure the caller during delay discussions.</div>
+            <div class="action">Escalate only if the geofence has not updated for more than 30 minutes.</div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
